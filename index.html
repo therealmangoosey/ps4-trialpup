@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS4 13.02 — Exploit Host</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    background: #0e1420; color: #dfe7f2;
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; color: #fff; }
+  h1 span { color: #2e7cf6; }
+  .sub { color: #8fa3c0; margin: 0 0 20px; font-size: 15px; }
+  .card {
+    background: #16202f; border: 1px solid #26344a;
+    border-radius: 10px; padding: 16px 18px; margin: 14px 0;
+  }
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; letter-spacing: .04em;
+  }
+  .badge.no { background: #3a1420; color: #ff7a90; border: 1px solid #6b2033; }
+  .badge.ok { background: #11321e; color: #55d68a; border: 1px solid #1f6b41; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #26344a; }
+  th { color: #8fa3c0; font-weight: 600; }
+  a { color: #2e7cf6; }
+  code { background: #0c121d; border: 1px solid #26344a; border-radius: 5px; padding: 1px 6px; font-size: 13px; }
+  .warn { border-color: #6b5a1f; background: #2a2312; }
+  .warn b { color: #ffd66b; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  .muted { color: #8fa3c0; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>PS4 <span>13.02</span> — Exploit Host</h1>
+  <p class="sub">Pre-wired local host. Self-hosted on your own network — no third-party hosts needed.</p>
+
+  <div class="card">
+    <span class="badge no">13.02 — NO PUBLIC JAILBREAK</span>
+    <p style="margin:10px 0 0">
+      As of <b>30 Aug 2026</b> there is no public userland&nbsp;+&nbsp;kernel chain for firmware 13.02.
+      The public kernel exploit ("poops") tops out at <b>13.00</b>, and the browser entry released on
+      26 Aug 2026 also stops at 13.00. A private Blu-ray (BD-J) userland exploit reportedly reaches
+      13.02 but has not been disclosed and has no public kernel to pair with.
+    </p>
+  </div>
+
+  <div class="card">
+    <b>What runs today</b>
+    <table>
+      <tr><th>Firmware</th><th>Public chain</th><th>Entry</th></tr>
+      <tr><td>5.05</td><td>WebKit + kernel (gold standard)</td><td>Browser</td></tr>
+      <tr><td>6.72 – 7.55</td><td>WebKit + kernel / Lapse</td><td>Browser</td></tr>
+      <tr><td>9.00</td><td>pOOBs4</td><td>Browser + exFAT USB</td></tr>
+      <tr><td>9.03 – 12.02</td><td>Lapse / PSFree + VueAfterFree</td><td>Browser / PS Vue</td></tr>
+      <tr><td>12.50 – 13.00</td><td>VueAfterFree / WebKit host (Aug 2026)</td><td>Vue restore / Browser</td></tr>
+      <tr><td><b>13.02 +</b></td><td><span class="badge no">NONE</span></td><td>—</td></tr>
+    </table>
+    <p class="muted" style="margin:10px 0 0">
+      There is no downgrade path on PS4 — consoles on 13.02 cannot use the 13.00 chains.
+    </p>
+  </div>
+
+  <div class="card">
+    <b>This host is pre-wired for the 13.02 release</b>
+    <ul>
+      <li>Open <a href="1302/"><code>/1302/</code></a> — an auto-loader that probes for exploit files.</li>
+      <li>When a 13.02 chain is released, copy its files into the <code>1302/</code> folder of this host
+          (see the repo README for the two wiring options), restart <code>serve.py</code>, and open the
+          same URL on the PS4.</li>
+      <li>Check the news any time with <code>tools/check-status.sh</code> on the PC.</li>
+    </ul>
+  </div>
+
+  <div class="card warn">
+    <b>While you wait — protect the console</b>
+    <ul>
+      <li><b>Do not update</b> past 13.02. No downgrade exists; updating can permanently close the door.</li>
+      <li>Turn off automatic downloads/updates in Settings.</li>
+      <li>Keep the Blu-ray drive working — the 13.02-relevant entry point is BD-J (Blu-ray Java).</li>
+      <li>Any site or video claiming a working <b>13.02</b> jailbreak today is fake. Never install a
+          "CFW PUP", never enter PSN credentials on a jailbreak page.</li>
+    </ul>
+  </div>
+
+  <p class="muted">Served locally by serve.py — nothing here talks to the internet.</p>
+</div>
+</body>
+</html>

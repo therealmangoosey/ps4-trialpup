@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.02 — Loader</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; padding: 24px; background: #0e1420; color: #dfe7f2;
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif; text-align: center;
+  }
+  h1 { color: #fff; font-size: 24px; }
+  .status {
+    max-width: 640px; margin: 20px auto; padding: 18px 20px;
+    background: #16202f; border: 1px solid #26344a; border-radius: 10px;
+    text-align: left; line-height: 1.5;
+  }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+  .dot.no { background: #ff5d77; } .dot.yes { background: #3ddc84; }
+  button {
+    font-size: 20px; padding: 14px 48px; border-radius: 8px; cursor: pointer;
+    background: #2e7cf6; color: #fff; border: 0; margin-top: 14px;
+  }
+  button[disabled] { background: #2a3a52; color: #7d90ad; cursor: not-allowed; }
+  code { background: #0c121d; border: 1px solid #26344a; border-radius: 5px; padding: 1px 6px; }
+  .muted { color: #8fa3c0; font-size: 13px; }
+  #log { max-width: 640px; margin: 18px auto 0; text-align: left; font-size: 13px;
+         color: #8fa3c0; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+  <h1>PS4 13.02 — Exploit Loader</h1>
+  <div class="status" id="status">
+    <p><span class="dot no" id="dot"></span><b id="headline">Checking for exploit files…</b></p>
+    <p id="detail">Probing <code>1302/exploit.js</code> on this host.</p>
+  </div>
+  <button id="run" disabled onclick="loadChain()">JAILBREAK</button>
+  <div id="log"></div>
+
+<script>
+(function () {
+  var btn = document.getElementById("run");
+  var dot = document.getElementById("dot");
+  var head = document.getElementById("headline");
+  var detail = document.getElementById("detail");
+
+  function log(msg) {
+    document.getElementById("log").textContent += msg + "\n";
+  }
+
+  window.loadChain = function () {
+    log("[*] Loading 1302/exploit.js …");
+    var s = document.createElement("script");
+    s.src = "exploit.js?" + Date.now(); // cache-bust
+    s.onerror = function () { log("[!] Failed to load exploit.js — check the 1302/ folder."); };
+    s.onload = function () { log("[*] Chain loaded — follow its on-screen output."); };
+    document.body.appendChild(s);
+  };
+
+  fetch("exploit.js", { method: "HEAD", cache: "no-store" })
+    .then(function (r) {
+      if (r.ok) {
+        dot.className = "dot yes";
+        head.textContent = "Exploit found on this host.";
+        detail.textContent = "A file is present at 1302/exploit.js. Press the button when ready. Expect a few attempts — kernel exploits are rarely one-shot.";
+        btn.disabled = false;
+      } else {
+        throw new Error("HTTP " + r.status);
+      }
+    })
+    .catch(function () {
+      dot.className = "dot no";
+      head.textContent = "No 13.02 exploit released yet (as of 30 Aug 2026).";
+      detail.innerHTML =
+        "Nothing at <code>1302/exploit.js</code> — that is correct, there is no public chain. " +
+        "When one is released, drop its files into this folder (or replace this page with the " +
+        "released exploit's own index.html) and reload. See the repo README.";
+    });
+})();
+</script>
+</body>
+</html>
